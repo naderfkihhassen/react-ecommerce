@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { Header } from "../components/Header";
 // eslint-disable-next-line no-unused-vars
 import { products } from "../../starting-code/data/products";
+import { formatMoney } from "../utils/money";
 import "./HomePage.css";
 
 export function HomePage({ cart }) {
@@ -50,7 +51,7 @@ export function HomePage({ cart }) {
                 </div>
 
                 <div className="product-price">
-                  ${(product.priceCents / 100).toFixed(2)}
+                  {formatMoney(product.priceCents)}
                 </div>
 
                 <div className="product-quantity-container">
