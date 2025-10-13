@@ -1,30 +1,31 @@
-import axios from "axios";
-import { useState, useEffect } from "react";
-
-import "./CheckoutPage.css";
-import "./checkout-header.css";
-import { OrderSummary } from "./OrderSummary";
-import { PaymentSummary } from "./PaymentSummary";
+import axios from 'axios';
+import { useState, useEffect } from 'react';
+import { OrderSummary } from './OrderSummary';
+import { PaymentSummary } from './PaymentSummary';
+import './checkout-header.css';
+import './CheckoutPage.css';
 
 export function CheckoutPage({ cart }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
   const [paymentSummary, setPaymentSummary] = useState(null);
 
   useEffect(() => {
-    axios
-      .get("/api/delivery-options?expand=estimatedDeliveryTime")
-      .then((response) => {
-        setDeliveryOptions(response.data);
-      });
+    const fetchCheckoutData = async () => {
+      let response = await axios.get(
+        '/api/delivery-options?expand=estimatedDeliveryTime'
+      );
+      setDeliveryOptions(response.data);
 
-    axios.get("/api/payment-summary").then((response) => {
+      response = await axios.get('/api/payment-summary');
       setPaymentSummary(response.data);
-    });
+    };
+
+    fetchCheckoutData();
   }, []);
 
   return (
     <>
-      <title>Ecommerce project</title>
+      <title>Checkout</title>
 
       <div className="checkout-header">
         <div className="header-content">
@@ -36,11 +37,8 @@ export function CheckoutPage({ cart }) {
           </div>
 
           <div className="checkout-header-middle-section">
-            Checkout (
-            <a className="return-to-home-link" href="/">
-              3 items
-            </a>
-            )
+            Checkout (<a className="return-to-home-link"
+              href="/">3 items</a>)
           </div>
 
           <div className="checkout-header-right-section">
@@ -53,10 +51,9 @@ export function CheckoutPage({ cart }) {
         <div className="page-title">Review your order</div>
 
         <div className="checkout-grid">
-          <OrderSummary cart={cart} deliveryOptions={deliveryOptions}/>
+          <OrderSummary cart={cart} deliveryOptions={deliveryOptions} />
 
           <PaymentSummary paymentSummary={paymentSummary} />
-
         </div>
       </div>
     </>
